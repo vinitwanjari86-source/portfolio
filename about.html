@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinit Wanjari | Premium Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff4d4d;
+            --bg: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% -20%, #1a1a1a, #0a0a0a);
+        }
+
+        .cinematic-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .resume-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 60px;
+            max-width: 1000px;
+            width: 100%;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+            animation: premium-reveal 1.2s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes premium-reveal {
+            0% { transform: translateY(40px); opacity: 0; filter: blur(10px); }
+            100% { transform: translateY(0); opacity: 1; filter: blur(0); }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 { 
+            font-size: clamp(2.5rem, 6vw, 4rem); 
+            font-weight: 800; 
+            letter-spacing: -3px; 
+            line-height: 0.9;
+        }
+
+        .highlight { color: var(--primary); }
+
+        .download-btn {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .download-btn:hover { 
+            transform: scale(1.05) translateY(-5px); 
+            box-shadow: 0 15px 30px rgba(255,255,255,0.2);
+        }
+
+        .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 60px; }
+
+        h3 { 
+            color: var(--primary); 
+            font-size: 0.75rem; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .item { margin-bottom: 45px; }
+        .item h4 { font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; color: #eee; }
+        .item p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; }
+        .year { font-size: 0.8rem; color: #555; font-weight: 600; margin-bottom: 8px; display: block; }
+
+        .project-box {
+            background: rgba(255,255,255,0.02);
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 3px solid var(--primary);
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin: 0 8px 8px 0;
+            color: #ccc;
+            border: 1px solid var(--border);
+        }
+
+        .growth-note {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 77, 77, 0.05);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        @media (max-width: 850px) { 
+            .grid { grid-template-columns: 1fr; } 
+            .header { flex-direction: column; align-items: flex-start; gap: 30px; } 
+            .resume-card { padding: 40px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cinematic-wrapper">
+        <div class="resume-card">
+            <div class="header">
+                <div>
+                    <h1>VINIT <span class="highlight">WANJARI</span></h1>
+                    <p style="color: #666; margin-top: 15px; font-weight: 500; letter-spacing: 1px;">Experience Designer & MBA Strategist</p>
+                </div>
+                <button onclick="exportToWord()" class="download-btn">
+                    Get Document <span>↓</span>
+                </button>
+            </div>
+
+            <div class="grid">
+                <div class="main-col">
+                    <h3>Experience & Impact</h3>
+                    
+                    <div class="item">
+                        <span class="year">2024 — 2025</span>
+                        <h4>Lead Generation Specialist</h4>
+                        <p>Meta & Google Ads ke zariye high-converting campaigns execute kiye. Sales funnels ko optimize karke lead quality badhayi aur acquisition cost ko effectively kam kiya.</p>
+                    </div>
+
+                    <div class="item">
+                        <span class="year">2025 — 2026</span>
+                        <h4>Strategic Projects</h4>
+                        <div class="project-box">
+                            <strong>Royal Sparkle:</strong> Premium brand identity aur landing page design. Luxury aesthetics aur acquisition par focus.
+                        </div>
+                        <div class="project-box">
+                            <strong>The Cafe Project:</strong> Immersive digital menu jisme smooth animations aur mobile-first design ka use kiya.
+                        </div>
+                    </div>
+
+                    <div class="growth-note">
+                        "Success is a work in progress. Mastered Marketing, currently deep-diving into AI-integrated workflows."
+                    </div>
+                </div>
+
+                <div class="side-col">
+                    <h3>Skills</h3>
+                    <div style="margin-bottom: 40px;">
+                        <span class="skill-tag">Frontend Design</span>
+                        <span class="skill-tag">Leadership</span>
+                        <span class="skill-tag">Team Management</span>
+                        <span class="skill-tag">Business Analysis</span>
+                        <span class="skill-tag">Brand Strategy</span>
+                        <span class="skill-tag">Communication</span>
+                    </div>
+
+                    <h3>Education</h3>
+                    <div class="item">
+                        <span class="year">2025 — 2027</span>
+                        <h4>MBA Candidate</h4>
+                        <p>Pune University<br>Digital Strategy & Logic</p>
+                    </div>
+                    <div class="item">
+                        <span class="year">2023 — 2025</span>
+                        <h4>BCCA Graduate</h4>
+                        <p>Nagpur University</p>
+                    </div>
+
+                    <h3>Current Base</h3>
+                    <p style="color: #666; font-size: 0.9rem;">Pune / Nagpur, India</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+     function exportToWord() {
+    // Woh element select karein jise PDF banana hai
+    const element = document.querySelector('.resume-card');
+    
+    // PDF ki settings
+    const opt = {
+        margin:       [10, 10],
+        filename:     'new resume vinit wanjari.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { 
+            scale: 2, 
+            useCORS: true, 
+            letterRendering: true,
+            backgroundColor: '#0a0a0a' // Dark theme maintain karne ke liye
+        },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    // Button ko temporarily hide karein taaki PDF mein "Get Document" button na dikhe
+    const btn = document.querySelector('.download-btn');
+    btn.style.display = 'none';
+
+    // PDF generate karein
+    html2pdf().set(opt).from(element).save().then(() => {
+        // PDF download hone ke baad button wapas dikhayein
+        btn.style.display = 'flex';
+    });
+}
+    </script>
+</body>
+</html>

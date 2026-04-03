@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @keyframes counterRotate {
+    from { transform: rotate(0deg) translate(-50%, -50%); }
+    to { transform: rotate(-360deg) translate(-50%, -50%); }
+}
+.looms-section {
+    padding: 100px 50px;
+    background-color: #fffaf5; /* Slight warm beige background */
+}
+
+.looms-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Left text, Right grid */
+    gap: 60px;
+    align-items: center;
+}
+
+/* Left Content Styles */
+.looms-info {
+    max-width: 450px;
+}
+
+.tag.red {
+    border: 1px solid #b22222;
+    color: #b22222;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    margin-right: 8px;
+    text-transform: uppercase;
+}
+
+.looms-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 25px 0;
+    color: #1a1a1a;
+}
+
+.looms-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.insta-link {
+    color: #b22222;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 2px solid #b22222;
+}
+.looms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 200px;
+    gap: 20px;
+}
+
+.grid-card {
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease;
+}
+
+.grid-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.grid-card:hover {
+    transform: scale(1.02); /* Subtle zoom on hover */
+}
+
+/* Pinterest Style Layout */
+.tall { grid-row: span 2; }
+.wide { grid-column: span 1; }
+.small { grid-row: span 1; }
+.medium { grid-row: span 1.5; }
+.cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #5c67f2;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease, background 0.3s ease;
+}.horizontal-scroll-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 30px;
+    padding: 50px;
+    scrollbar-width: none; /* Hide scrollbar */
+}
+.horizontal-scroll-wrapper::-webkit-scrollbar { display: none; }
+
+.ev-card {
+    min-width: 400px;
+    height: 500px;
+    background: #f0f0f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.grid-card {
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 1s ease;
+}
+
+.grid-card.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Image zoom effect */
+.grid-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.1);
+    transition: transform 1.5s ease;
+}
+
+.grid-card.show img {
+    transform: scale(1);
+}
+
+
+    </style>
+</head>
+<body>
+<section class="looms-section" data-aos="fade-up">
+    <div class="looms-container">
+        <div class="looms-info">
+            <span class="tag red">Identity Design</span>
+            <span class="tag red">Social Media</span>
+            <h2 class="looms-title">Looms of Solapur</h2>
+            <p class="looms-desc">
+                A visual documentation of Solapur's weaving culture — the looms, the artisans, and the wall hangings, that carry stories of labour, heritage, and identity.
+            </p>
+            <a href="#" class="insta-link">Instagram Link — View Reels and Content</a>
+        </div>
+
+        <div class="looms-grid">
+            <div class="grid-card tall" data-aos="fade-up" data-aos-delay="100">
+                <img src="loom-1.jpg" alt="Artisan">
+            </div>
+            <div class="grid-card wide" data-aos="fade-up" data-aos-delay="300">
+                <img src="pattern-1.jpg" alt="Textile Pattern">
+            </div>
+            <div class="grid-card small" data-aos="fade-up" data-aos-delay="500">
+                <img src="phone-mockup.jpg" alt="Instagram Feed">
+            </div>
+            <div class="grid-card medium" data-aos="fade-up" data-aos-delay="200">
+                <img src="wall-hanging.jpg" alt="Heritage Art">
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <script>
+const cards = document.querySelectorAll('.grid-card');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+}, { threshold: 0.2 });
+
+cards.forEach(card => {
+    observer.observe(card);
+});
+</script>
+</body>
+</html>
